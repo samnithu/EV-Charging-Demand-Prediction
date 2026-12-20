@@ -11,3 +11,9 @@ Read all 12 pages and inspected the project tree, notebooks, datasets and serial
 - Compared three rolling daily methods and tested the seven-day mean. Test R² near zero limits planning use.
 - Delivered five dashboard views, pinned requirements, study report, README and offline slides. Fixed a chart sorting error found by AppTest. Src/check.py passed all data, feature, selection, forecast and dashboard checks. Local Streamlit health endpoint returned ok. No manual browser review or external deployment.
 - Preserved notebooks and processed inputs. Notebook 04 was already modified and 05 untracked before this work. No commit or push.
+
+## Portfolio update
+
+- Moved the edited ignore rules to the repository root and removed the empty Src/.gitignorenew file. Verified secret and cache exclusions.
+- Captured all five local dashboard views in Chrome and reviewed the screenshots. Generated three validation plots from existing CSVs with Src/plot_results.py.
+- Updated README and Reports/Study.md with selection trade-offs, forecast errors, limits of the earlier test reuse and future validation steps. No retraining or split changes.

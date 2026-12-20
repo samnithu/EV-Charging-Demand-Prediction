@@ -36,3 +36,25 @@ Src/forecast.py sums demand on the end date because only then is it observed. Th
 
 The [seven-day mean](daily_validation.csv) won with validation RMSE 482.84 versus 500.24 for four matching weekdays and 558.48 for last week's value. On 48 test days MAE was 489.84, MSE 469801.40, RMSE 685.42 and R² 0.0012. The [next historical estimate](daily.csv) for 1 October 2022 is 3,990.19 with no observed target. The weak result makes this a rough baseline. Evaluate a longer series and known holidays on a new period.
 
+## Performance review and limitations
+
+| Selected method | Validation | Test | Change on later data |
+|---|---:|---:|---|
+| XGBoost session RMSE | 12.1832 | 12.7595 | 4.7% higher error |
+| LightGBM ROC-AUC | 0.7696 | 0.7498 | 0.0198 lower |
+| Seven-day mean RMSE | 482.84 | 685.42 | 42.0% higher error |
+
+### What the comparisons support
+
+**Session estimates.** The training-mean baseline scored 14.0168 validation RMSE. XGBoost improved this by 13.1%, but its advantage over Random Forest was less than 0.01 units. The test R² of 0.143 indicates considerable unexplained variation. An earlier preprocessing and worker configuration led to a separate Random Forest test evaluation (RMSE 12.3613). That result was better on this period. Retaining XGBoost follows the original validation rule. Both results are now known, so the same period cannot independently confirm a future model choice.
+
+**Alerts.** LightGBM led Random Forest by about 0.0010 validation ROC-AUC. XGBoost achieved higher validation recall (74.62% versus 71.77%) and F1 (0.7092 versus 0.7005). The median splits observations evenly but does not define a physical capacity limit. Before operational use, define an alert threshold from capacity and false-alarm costs, then tune the decision cutoff on validation data only. A displayed 60% score has no verified calibration guarantee.
+
+**Network forecast.** The [daily predictions](daily.csv) show a median absolute error of 357.94 units and average overprediction of 83.23 units over 48 scored days. On 5 September 2022 the forecast was 3,843.95 while actual completions totalled 1,319.90. This was the largest absolute miss, 2,524.05 units. A trailing average reacts slowly to abrupt changes. The data alone cannot establish the cause of the drop. The next-day estimate for 1 October is outside the observed period and excluded from evaluation.
+
+### What to validate next
+
+1. Collect a later period and compare models across several rolling time windows. The small ranking gaps have no reported confidence intervals. A single year offers limited evidence about recurring annual patterns.
+2. Evaluate newly installed chargers separately. Prior demand is the strongest feature, and the dashboard only offers known chargers. Check whether missing history increases error.
+3. Compare daily forecasts with models using known calendar effects and planned charger availability. Preserve the one-day horizon, report errors on peak days and keep a final period untouched.
+4. Review rare high-demand sessions and unusually long durations against source records. Verify the demand unit and obtain queue and capacity data before estimating infrastructure needs.
