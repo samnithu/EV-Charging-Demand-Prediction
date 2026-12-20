@@ -1,0 +1,9 @@
+Condition,Weight
+num__Hour_cos <= -0.77,-0.15238253704269925
+cat__ChargerType_0=1,-0.07947580515476806
+cat__Location_bus garage=0,-0.062019256722836445
+cat__Location_golf=0,0.05974157483797348
+-0.58 < num__ChargerPastAvgDemand <= -0.11,-0.04543136185712454
+cat__Location_company=1,0.034519182542482346
+cat__Location_resort=0,0.030844585780891054
+cat__Location_market=0,0.028685785152810284

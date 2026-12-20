@@ -1,0 +1,9 @@
+Condition,Weight
+cat__Location_bus garage=0,-4.9500453328560665
+cat__Location_camping=0,-4.341603770324906
+-0.58 < num__ChargerPastAvgDemand <= -0.11,-2.8783954988548515
+num__Hour_cos <= -0.77,-2.714933660603834
+cat__ChargerType_0=1,-1.0978711776353909
+cat__TimeOfDay_Night=0,-1.0029419042715857
+cat__Location_accommodation=0,0.9265698447603748
+cat__Location_sightseeing=0,0.9110911687111912
